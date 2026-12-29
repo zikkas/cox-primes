@@ -1,9 +1,9 @@
 Output "demos/compose.gif"
 Set Shell "bash"
-Set FontSize 14
+Set FontSize 76
+Set Width 3588
+Set Height 720
 Set FontFamily "Adwaita Mono"
-Set Columns 74
-Set Rows 8
 Set Padding 20
 Set Theme "Catppuccin Mocha"
 Set Framerate 12

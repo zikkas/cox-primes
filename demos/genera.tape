@@ -1,9 +1,9 @@
 Output "demos/genera.gif"
 Set Shell "bash"
-Set FontSize 14
+Set FontSize 44
+Set Width 2608
+Set Height 720
 Set FontFamily "Adwaita Mono"
-Set Columns 93
-Set Rows 12
 Set Padding 20
 Set Theme "Catppuccin Mocha"
 Set Framerate 12

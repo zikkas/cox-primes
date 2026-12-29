@@ -1,9 +1,9 @@
 Output "demos/equiv.gif"
 Set Shell "bash"
-Set FontSize 14
+Set FontSize 48
+Set Width 2480
+Set Height 720
 Set FontFamily "Adwaita Mono"
-Set Columns 82
-Set Rows 12
 Set Padding 20
 Set Theme "Catppuccin Mocha"
 Set Framerate 12

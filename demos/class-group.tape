@@ -1,9 +1,9 @@
 Output "demos/class-group.gif"
 Set Shell "bash"
-Set FontSize 14
+Set FontSize 24
+Set Width 882
+Set Height 720
 Set FontFamily "Adwaita Mono"
-Set Columns 54
-Set Rows 23
 Set Padding 20
 Set Theme "Catppuccin Mocha"
 Set Framerate 12

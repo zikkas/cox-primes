@@ -1,9 +1,9 @@
 Output "demos/reduce.gif"
 Set Shell "bash"
-Set FontSize 14
+Set FontSize 31
+Set Width 1308
+Set Height 720
 Set FontFamily "Adwaita Mono"
-Set Columns 64
-Set Rows 18
 Set Padding 20
 Set Theme "Catppuccin Mocha"
 Set Framerate 12
