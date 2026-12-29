@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tag version must match pyproject.toml
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          core="${tag%%-*}"
+          version="$(sed -nE 's/^version = "([^"]+)"/\1/p' pyproject.toml)"
+          if [ "$core" != "$version" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} has version core ${core}, but pyproject.toml says ${version}"
+            exit 1
+          fi
+
+  test:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.8', '3.13']
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: uv run --frozen pytest
+
+  release:
+    needs: [verify, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          version: 0.15.1
+      - name: Compile notes PDF
+        run: |
+          mkdir -p dist
+          typst compile notes/main.typ "dist/cox-primes-notes-${GITHUB_REF_NAME}.pdf"
+      - name: Slice release title and body from CHANGELOG.md
+        id: changelog
+        run: |
+          tag="$GITHUB_REF_NAME"
+          core="${tag%%-*}"
+          section="$tag"
+          heading="$(awk -v t="$tag" 'index($0, "## " t " ") == 1 { print; exit }' CHANGELOG.md)"
+          if [ -z "$heading" ] && [ "$core" != "$tag" ]; then
+            section="$core"
+            heading="$(awk -v t="$core" 'index($0, "## " t " ") == 1 { print; exit }' CHANGELOG.md)"
+          fi
+          if [ -z "$heading" ]; then
+            echo "::error::CHANGELOG.md has no '## ${tag} ...' section (nor '## ${core}' fallback) for tag ${tag}"
+            exit 1
+          fi
+          awk -v t="$section" '
+            index($0, "## " t " ") == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > dist/release-body.md
+          {
+            echo "title=${heading:3}"
+            echo "body-file=dist/release-body.md"
+          } >> "$GITHUB_OUTPUT"
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.changelog.outputs.title }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          args=(create "$tag" "dist/cox-primes-notes-$tag.pdf"
+                --title "$TITLE"
+                --notes-file dist/release-body.md)
+          case "$tag" in
+            *-*) args+=(--prerelease) ;;
+          esac
+          gh release "${args[@]}"

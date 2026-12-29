@@ -30,6 +30,20 @@ author or publisher. No text, figures, or exercises from the book are
 reproduced; the mathematics and algorithms are implemented from scratch
 and cited in the module docstrings.
 
+## Chapter status
+
+| Cox chapters | Topic                                                                                  | Notes | Code | Tests | Done       |
+| ------------ | -------------------------------------------------------------------------------------- | :---: | :--: | :---: | ---------- |
+| 1–3          | Motivation, from Fermat to Gauss: reciprocity, binary quadratic forms, class groups, genus theory | ✅    | ✅   | ✅    | **v1.3.0** |
+| 4–9          | Ideals in quadratic fields, zeta functions and Dirichlet series, modular forms, elliptic curves | —     | —    | —     | planned    |
+
+The table is the living record of chapter state. Chapters in progress ship
+with status-suffixed tags (`-notes`, `-code`, `-incomplete`, `-rc.N`), which
+GitHub marks as pre-releases; MINOR tracks the latest complete chapter —
+chapters 1–3 ship as `v1.3.0`. Every tag attaches the compiled notes PDF to
+its GitHub Release as `cox-primes-notes-<tag>.pdf`, with the title and body
+sliced from [CHANGELOG.md](CHANGELOG.md).
+
 ```
 forms/
 ├── number_theory.py   gcd, CRT, factorization, Legendre/Jacobi/Kronecker
@@ -46,6 +60,8 @@ notes/
 demos/
 ├── *.tape                 VHS tapes for the CLI demos
 └── *.gif                  Rendered demos (embedded in the CLI section)
+CHANGELOG.md               Versioning scheme and per-tag release notes
+.github/workflows/         ci.yml (tests, notes PDF) and release.yml (tag → release + PDF asset)
 pyproject.toml             uv-managed packaging metadata
 ```
 
@@ -327,4 +343,7 @@ $ typst compile notes/main.typ notes/main.pdf   # or: typst watch notes/main.typ
 ```
 
 GitHub Actions runs the test suite on Python 3.8 and 3.13 and builds the
-notes PDF on every push.
+notes PDF on every push. Every `v*` tag triggers the Release workflow: it
+verifies the tag against `pyproject.toml`, re-runs the tests, and publishes
+a GitHub Release with the notes PDF attached and the title and body sliced
+from [CHANGELOG.md](CHANGELOG.md).
