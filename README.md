@@ -18,7 +18,7 @@ x² + ny²_, chapter by chapter:
   `SL₂(Z)` witnesses, Dirichlet composition and the class group, genus
   theory, Legendre/Jacobi/Kronecker symbols, and representation of primes
   by `x² + ny²`, plus a CLI and a 226-test suite;
-- **`Notes/`** — the lecture notes in Typst (`main.typ` plus its template),
+- **`notes/`** — the lecture notes in Typst (`main.typ` plus its template),
   compiled to PDF in CI;
 - **`demos/`** — VHS tapes and rendered GIF demos of the CLI;
 - **Later chapters (planned)** — ideals in quadratic fields, zeta
@@ -40,7 +40,7 @@ forms/
 ├── genus.py           genus characters, genus signatures, principal genus
 ├── cli.py             the python -m forms command line interface
 └── __main__.py
-Notes/
+notes/
 ├── main.typ               Lecture notes (Cox, Ch. 1–3)
 └── landscape-template.typ Notes template
 demos/
@@ -323,7 +323,7 @@ $ uv run python -m forms class-group -56 --structure
 The lecture notes are written in [Typst](https://typst.app):
 
 ```console
-$ typst compile Notes/main.typ Notes/main.pdf   # or: typst watch Notes/main.typ
+$ typst compile notes/main.typ notes/main.pdf   # or: typst watch notes/main.typ
 ```
 
 GitHub Actions runs the test suite on Python 3.8 and 3.13 and builds the

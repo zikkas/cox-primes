@@ -31,8 +31,8 @@ jobs:
       - name: Install Typst
         uses: typst-community/setup-typst@v5
       - name: Compile notes
-        run: typst compile Notes/main.typ Notes/main.pdf
+        run: typst compile notes/main.typ notes/main.pdf
       - uses: actions/upload-artifact@v7
         with:
           name: notes-pdf
-          path: Notes/main.pdf
+          path: notes/main.pdf
