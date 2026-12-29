@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments (uv)
+.venv/
+# Note: uv.lock IS committed on purpose, for reproducible environments.
+
+# Test / tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Typst build artifacts
+*.pdf
+notes-build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

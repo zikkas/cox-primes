@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.8', '3.13']
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: uv run --frozen pytest
+
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Typst
+        uses: typst-community/setup-typst@v5
+      - name: Compile notes
+        run: |
+          unzip -q notes/primes.zip -d notes-build
+          typst compile notes-build/main.typ notes-build/main.pdf
+      - uses: actions/upload-artifact@v7
+        with:
+          name: notes-pdf
+          path: notes-build/main.pdf
