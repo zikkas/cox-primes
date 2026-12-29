@@ -47,7 +47,7 @@ jobs:
       - name: Install Typst
         uses: typst-community/setup-typst@v5
         with:
-          version: 0.15.1
+          typst-version: 0.15.1
       - name: Compile notes PDF
         run: |
           mkdir -p dist
