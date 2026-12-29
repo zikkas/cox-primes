@@ -31,10 +31,8 @@ jobs:
       - name: Install Typst
         uses: typst-community/setup-typst@v5
       - name: Compile notes
-        run: |
-          unzip -q notes/primes.zip -d notes-build
-          typst compile notes-build/main.typ notes-build/main.pdf
+        run: typst compile Notes/main.typ Notes/main.pdf
       - uses: actions/upload-artifact@v7
         with:
           name: notes-pdf
-          path: notes-build/main.pdf
+          path: Notes/main.pdf

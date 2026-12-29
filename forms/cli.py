@@ -31,7 +31,7 @@ _USAGE_EPILOG = """\
 examples:
   python -m forms reduce 3 -3 1 --trace
   python -m forms equiv 2 2 3 2 -2 3
-  python -m forms compose 1 1 6 2 2 3
+  python -m forms compose 1 1 6 2 1 3
   python -m forms class-group -56 --table
   python -m forms genera -84 --congruences
   python -m forms reciprocity -1 13 --trace

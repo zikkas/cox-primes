@@ -16,7 +16,6 @@ dist/
 
 # Typst build artifacts
 *.pdf
-notes-build/
 
 # Editors / OS
 .vscode/

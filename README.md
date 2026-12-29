@@ -18,8 +18,9 @@ x² + ny²_, chapter by chapter:
   `SL₂(Z)` witnesses, Dirichlet composition and the class group, genus
   theory, Legendre/Jacobi/Kronecker symbols, and representation of primes
   by `x² + ny²`, plus a CLI and a 226-test suite;
-- **`Notes/`** — the lecture notes in Typst (`main.typ` plus its template,
-  shipped as a zip), compiled to PDF in CI;
+- **`Notes/`** — the lecture notes in Typst (`main.typ` plus its template),
+  compiled to PDF in CI;
+- **`demos/`** — VHS tapes and rendered GIF demos of the CLI;
 - **Later chapters (planned)** — ideals in quadratic fields, zeta
   functions and Dirichlet series, modular forms, and elliptic curves,
   each added to this repository as a new package.
@@ -40,8 +41,12 @@ forms/
 ├── cli.py             the python -m forms command line interface
 └── __main__.py
 Notes/
-└── primes.zip         Lecture notes (main.typ + landscape template)
-pyproject.toml         uv-managed packaging metadata
+├── main.typ               Lecture notes (Cox, Ch. 1–3)
+└── landscape-template.typ Notes template
+demos/
+├── *.tape                 VHS tapes for the CLI demos
+└── *.gif                  Rendered demos (embedded in the CLI section)
+pyproject.toml             uv-managed packaging metadata
 ```
 
 ## Quick start
@@ -76,6 +81,11 @@ genus_signature(Form(2, 2, 3))             # == (-1, -1)
 `python -m forms <subcommand> --help` for full flags. Exit status is `0` on
 success, `1` for "not equivalent" answers, and nonzero with a message on errors.
 
+Every subcommand below has a demo recorded with
+[VHS](https://github.com/charmbracelet/vhs); the tapes live in
+[`demos/`](demos/) and can be re-rendered from the repo root with
+`vhs demos/<name>.tape`.
+
 ### `reduce a b c` — Gauss reduction with witness
 
 Reduces a positive definite form and prints the reduced form together with the
@@ -91,6 +101,8 @@ reducing (3, -3, 1) (D = -3):
 ...
 ```
 
+![reduce demo](demos/reduce.gif)
+
 ### `equiv a1 b1 c1 a2 b2 c2` — proper equivalence
 
 Compares two forms of the same discriminant. Prints the witness matrix and
@@ -105,6 +117,8 @@ witness M = [[1, -1], [0, 1]]  (det = 1)
 verification: f1 . M = (2, -2, 3)  OK
 ```
 
+![equiv demo](demos/equiv.gif)
+
 ### `compose a1 b1 c1 a2 b2 c2` — Dirichlet composition
 
 Multiplies two classes of the same (positive definite) discriminant and reduces
@@ -115,6 +129,8 @@ $ python -m forms compose 2 -1 3 2 1 3
 (2, -1, 3) * (2, 1, 3) = (1, 1, 6)   (D = -23)
 the product is the principal form: the classes are inverse to each other
 ```
+
+![compose demo](demos/compose.gif)
 
 ### `class-group D` — the class group C(D)
 
@@ -134,6 +150,8 @@ reduced forms:
   (3, 2, 5)
 group structure: C(D) = Z/4Z
 ```
+
+![class-group demo](demos/class-group.gif)
 
 ### `genera D` — genera of C(D)
 
@@ -155,6 +173,8 @@ $ python -m forms genera -20 --congruences
 The last line is Cox's classical statement: an odd prime `p` is of the form
 `x² + 5y²` if and only if `p ≡ 1, 9 (mod 20)`.
 
+![genera demo](demos/genera.gif)
+
 ### `reciprocity n m` — Legendre/Jacobi/Kronecker symbol
 
 Computes `(n/m)` from scratch. The Kronecker symbol accepts any integer `m`
@@ -169,6 +189,8 @@ $ python -m forms reciprocity -1 13 --trace
   ...
 result: (-1/13) = 1
 ```
+
+![reciprocity demo](demos/reciprocity.gif)
 
 ### `prime p n` — primes represented by x² + ny²
 
@@ -187,6 +209,8 @@ $ python -m forms prime 29 5
 ...
 (-20/29) = 1: p is split; p = 1x^2 + 0xy + 5y^2 via (3, -2)
 ```
+
+![prime demo](demos/prime.gif)
 
 ## Library API
 
@@ -296,12 +320,10 @@ $ uv run pytest                        # 226 tests
 $ uv run python -m forms class-group -56 --structure
 ```
 
-The lecture notes are written in [Typst](https://typst.app) and shipped as
-`Notes/primes.zip` (`main.typ` + `landscape-template.typ`):
+The lecture notes are written in [Typst](https://typst.app):
 
 ```console
-$ unzip Notes/primes.zip -d notes-build
-$ typst compile notes-build/main.typ notes-build/main.pdf   # or: typst watch notes-build/main.typ
+$ typst compile Notes/main.typ Notes/main.pdf   # or: typst watch Notes/main.typ
 ```
 
 GitHub Actions runs the test suite on Python 3.8 and 3.13 and builds the
